@@ -1,5 +1,5 @@
 <div align="center">
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00C6FF,50:0072FF,100:6A00FF&height=260&section=header&text=PataFundi&fontSize=78&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Find%20the%20Right%20Fundi%20%E2%80%A2%20Get%20the%20Job%20Done&descAlignY=58&descSize=22" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00C6FF,50:0072FF,100:6A00FF&height=260&section=header&text=FixHub&fontSize=78&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Find%20the%20Right%20Fundi%20%E2%80%A2%20Get%20the%20Job%20Done&descAlignY=58&descSize=22" width="100%"/>
 <br/>
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=2600&pause=800&color=0072FF&center=true&vCenter=true&width=980&lines=Welcome+to+PataFundi+%F0%9F%94%A7;Find+the+Right+Fundi+Near+You+%F0%9F%93%8D;Search+%E2%80%A2+Connect+%E2%80%A2+Book+%E2%80%A2+Pay+%E2%80%A2+Review;Escrow+Payments+%E2%80%A2+Verified+Fundis+%E2%80%A2+Disputes+Handled;Simple+Enough+for+Everyone+%F0%9F%91%8D;Fast%2C+Accessible+and+User-Friendly+%E2%9A%A1;Built+to+Fix+the+Failures+of+Existing+Platforms+%F0%9F%9A%80;Smart+Matching+%E2%80%A2+Emergency+Jobs+%E2%80%A2+Team+Accounts;USSD+Offline+Access+%E2%80%A2+Multi-Language+Support"/>
 <br/><br/>
