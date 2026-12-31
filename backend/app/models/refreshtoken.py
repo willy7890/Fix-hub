@@ -1,25 +1,12 @@
-from app.core.database import Base
-from sqlalchemy import Column,String,Integer,ForeignKey,DateTime,Boolean
-from sqlalchemy.orm import relationship
-from datetime import datetime
+"""Legacy shim.
 
+The original ``refreshtokens``/``revoked`` tables (plaintext tokens, integer
+user FK) are replaced by the hashed ``refresh_tokens`` table in
+``app.models.auth``. Access tokens are short-lived stateless JWTs; logout
+revokes the refresh token, so a separate revoked-access-token table is no
+longer needed. This module re-exports the new model for old import paths.
+"""
 
-class RefreshToken(Base):
-    __tablename__="refreshtokens"
-    id=Column(Integer,primary_key=True)
-    user_id=Column(Integer,ForeignKey("users.id",ondelete="CASCADE"))
-    token=Column(String)
-    expired_at=Column(DateTime)
-    revoked=Column(Boolean,default=False)
-    created_at=Column(DateTime,default=datetime.now())
-    
-    user=relationship("User",back_populates="refreshtoken")
-    
-class  Revoked(Base):
-    __tablename__="revoked"
-    
-    id=Column(Integer,primary_key=True)
-    token=Column(String)
-    expire_at=Column(DateTime)
-    revoked_at=Column(DateTime,default=datetime.now)
-    
+from app.models.auth import RefreshToken
+
+__all__ = ["RefreshToken"]

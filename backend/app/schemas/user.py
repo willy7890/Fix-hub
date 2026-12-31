@@ -1,36 +1,35 @@
-from pydantic import BaseModel,EmailStr,ConfigDict,field_validator,Field
-from app.models.user import RoleCheck
-from typing import Optional
-from datetime import datetime
+"""User schemas.
 
-class CreateUser(BaseModel):
-    phone:str="+225618982523"
-    email:EmailStr
-    password:str
-    role:RoleCheck
-    
-   
-    
+``CreateUser``/``UserResponse`` are kept as aliases of the canonical auth
+schemas for pre-Phase-1 import paths. ``UserUpdate`` deliberately has no
+``role`` or ``password`` field: roles are server-assigned and password
+changes go through the dedicated change-password flow.
+"""
+
+from pydantic import BaseModel, ConfigDict, EmailStr, field_validator
+
+from app.schemas.auth import RegisterRequest as CreateUser
+from app.schemas.auth import UserOut as UserResponse
+
+__all__ = ["CreateUser", "UserResponse", "UserUpdate"]
+
+
 class UserUpdate(BaseModel):
-    phone:Optional[str]=None
-    email:Optional[EmailStr]=None
-    password:Optional[str]=None
-    role:Optional[RoleCheck]=None
-    
-    model_config=ConfigDict(
-        from_attributes=True
-    )    
-class UserResponse(BaseModel):
-    id:int
-    phone:str
-    email:EmailStr
-    role:RoleCheck
-    is_active:bool
-    is_verified:bool
-    created_at:datetime
-    updated_at:datetime
+    full_name: str | None = None
+    email: EmailStr | None = None
+    phone_number: str | None = None
 
-    model_config=ConfigDict(
-        from_attributes=True
-    )    
-    
+    model_config = ConfigDict(from_attributes=True)
+
+    @field_validator("email", mode="after")
+    @classmethod
+    def _normalise_email(cls, value: str | None) -> str | None:
+        return value.strip().lower() if value else value
+
+    @field_validator("phone_number", mode="after")
+    @classmethod
+    def _normalise_phone(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        value = value.strip()
+        return value or None

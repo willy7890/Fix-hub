@@ -1,7 +1,7 @@
 from app.schemas.customer import CustomerProfileCreate,CustomerProfileUpdate
 from app.models.customer import Customer
 from sqlalchemy.orm import Session
-from app.models.user import RoleCheck
+from app.models.user import UserRole
 from fastapi import HTTPException,status,File,UploadFile
 from pathlib import Path
 from datetime import date
@@ -24,7 +24,7 @@ class CustomerServices():
         if customer:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail="customer already have an account")
     
-        if current_user.role != RoleCheck.customer:
+        if current_user.role != UserRole.CUSTOMER:
             raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,detail="only authorized registerd customer can access")
         customer=Customer(
             full_name=data.full_name,
@@ -32,7 +32,7 @@ class CustomerServices():
             date_of_birth=data.date_of_birth,
             user_id=current_user.id,
             bio=data.bio,
-            age=CustomerServices.calculate_age(data.date_of_birth)
+            age=CustomerServices.calculate_age(data.date_of_birth) if data.date_of_birth else None
         )
         db.add(customer)
         db.commit()
@@ -41,21 +41,27 @@ class CustomerServices():
         return customer
 
     @staticmethod
-    def all_customer(db:Session):
-        customer=db.query(Customer).all()
-        return customer
-    
+    def all_customer(db:Session,current_user=None):
+        # Scoped to the caller: never list other users' profiles.
+        query=db.query(Customer)
+        if current_user is not None:
+            query=query.filter(Customer.user_id==current_user.id)
+        return query.all()
+
     @staticmethod
     def myProfile(current_user,db:Session):
         customer=db.query(Customer).filter(Customer.user_id==current_user.id).first()
         if not customer:
-            return None
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="customer profile not found")
         return customer
-    
+
     @staticmethod
-    def get_single(customer_id:int,db:Session):
+    def get_single(customer_id:int,db:Session,current_user=None):
         customer=db.query(Customer).filter(Customer.id==customer_id).first()
         if not customer:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="customer not found")
+        if current_user is not None and customer.user_id != current_user.id:
+            # 404 (not 403) so existence of other users' records is not leaked.
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="customer not found")
         return customer
     
