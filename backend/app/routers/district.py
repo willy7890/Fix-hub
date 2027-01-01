@@ -5,7 +5,7 @@ from app.core.database import get_db
 from typing import List
 from app.schemas.location import RegionResponse,DistrictResponse
 
-router=APIRouter(prefix="/location",tags=[" District Location"])
+router=APIRouter(prefix="/api/v1/location",tags=["District Location"])
 
 @router.get("/district")
 def list_district(db:Session=Depends(get_db),
@@ -13,7 +13,7 @@ def list_district(db:Session=Depends(get_db),
                 limit:int=Query(50,le=100,ge= 50),sort:str=None,oder:str="desc"):
     return District_services.list_district(db,search,page,limit,sort,oder)
 
-@router.get("district/{district_id}",response_model=DistrictResponse)
+@router.get("/district/{district_id}",response_model=DistrictResponse)
 def district(district_id:int,db:Session=Depends(get_db)):
     return District_services.single_district(district_id,db)
 

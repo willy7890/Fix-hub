@@ -1,5 +1,5 @@
 from app.core.database import Base
-from sqlalchemy import Column,String,Integer,DateTime,ForeignKey,Text,Date
+from sqlalchemy import Column,String,Integer,DateTime,ForeignKey,Text,Date,Uuid
 from datetime import datetime
 from sqlalchemy.orm import relationship
 
@@ -7,7 +7,7 @@ class Customer(Base):
     __tablename__="customers"
     
     id=Column(Integer,primary_key=True)
-    user_id=Column(Integer,ForeignKey("users.id",ondelete="CASCADE"))
+    user_id=Column(Uuid(as_uuid=True),ForeignKey("users.id",ondelete="CASCADE"),index=True)
     full_name=Column(String,nullable=False)
     gender=Column(String,nullable=True)
     date_of_birth=Column(Date,nullable=True)

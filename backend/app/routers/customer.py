@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.security import get_current_user
 
-router=APIRouter(prefix="/customer")
+router=APIRouter(prefix="/api/v1/customer")
 
 
 @router.post("",response_model=CustomerProfileResponse,tags=["Customer"])
@@ -18,34 +18,34 @@ def create(data:CustomerProfileCreate,
     return CustomerServices.customer_create(data,current_user,db)
 
 @router.get("/all_customer",response_model=List[CustomerProfileResponse],tags=["Customer"])
-def customers(db:Session=Depends(get_db)):
-       return CustomerServices.all_customer(db)
+def customers(current_user:User=Depends(get_current_user),db:Session=Depends(get_db)):
+       return CustomerServices.all_customer(db,current_user)
 
 @router.get("/me",response_model=CustomerProfileResponse,tags=["Customer"])
 def get_my(current_user:User=Depends(get_current_user),
            db:Session=Depends(get_db)):
     return CustomerServices.myProfile(current_user,db)
 
-@router.get("/{customt_id}",response_model=CustomerProfileResponse,tags=["Customer"])
+@router.get("/{customer_id}",response_model=CustomerProfileResponse,tags=["Customer"])
 def get_single(customer_id:int,current_user:User=Depends(get_current_user),
            db:Session=Depends(get_db)):
-    return CustomerServices.get_single(customer_id,db)
+    return CustomerServices.get_single(customer_id,db,current_user)
 
 
-@router.put("/customer_id",response_model=CustomerProfileResponse,tags=["Customer"])
+@router.put("/{customer_id}",response_model=CustomerProfileResponse,tags=["Customer"])
 def update(customer_id:int,data:CustomerProfileUpdate,
            current_user:User=Depends(get_current_user),
            db:Session=Depends(get_db)):
     return CustomerServices.update_customer(customer_id,data,current_user,db)
 
 
-@router.delete("/customer_id",tags=["Customer"])
+@router.delete("/{customer_id}",tags=["Customer"])
 def delete(customer_id:int,db:Session=Depends(get_db),
               current_user:User=Depends(get_current_user)):
        return CustomerServices.deleteme(customer_id,db,current_user)
 
 
-@router.post("/uploads/customer_id",tags=["Customer Picture"])
+@router.post("/uploads/{customer_id}",tags=["Customer Picture"])
 async def upload(customer_id:int,db:Session=Depends(get_db),
            file:UploadFile=File(...),
            current_user:User=Depends(get_current_user)):

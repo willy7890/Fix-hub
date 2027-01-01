@@ -5,7 +5,7 @@ from app.core.database import get_db
 from typing import List
 from app.schemas.location import RegionResponse,DistrictResponse
 
-router=APIRouter(prefix="/location",tags=["Region Location"])
+router=APIRouter(prefix="/api/v1/location",tags=["Region Location"])
 
 @router.get("/region")
 def regions(db:Session=Depends(get_db),search:str=None,page:int=Query(1, ge=1),

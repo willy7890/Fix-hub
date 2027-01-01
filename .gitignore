@@ -217,8 +217,11 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Flutter mobile build artifacts
-mobile/build/
+# Flutter generated files
 mobile/.dart_tool/
+mobile/build/
 mobile/.flutter-plugins-dependencies
-mobile/.packages
+mobile/**/ephemeral/
+mobile/android/local.properties
+mobile/.idea/
+.idea/
