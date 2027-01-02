@@ -147,6 +147,12 @@ activemq-data/
 # SageMath parsed files
 *.sage.py
 
+# Frontend dependencies & local env
+node_modules/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
 # Environments
 .env
 .envrc

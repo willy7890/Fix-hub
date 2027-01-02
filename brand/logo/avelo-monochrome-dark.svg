@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 80" role="img" aria-label="AVELO monochrome dark">
+  <g transform="translate(8 8) scale(0.9)" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 40 32 8 57 40 32 64Z" stroke-width="9"/>
+    <path d="M19 38H45" stroke-width="6.5"/>
+  </g>
+  <g transform="translate(80 0)" fill="none" stroke="#000000" stroke-width="6.2" stroke-linecap="butt" stroke-linejoin="round">
+    <path d="M3 60 16 23 29 60"/>
+    <path d="M5 47H27"/>
+    <path d="M39 20 52 57 65 20"/>
+    <path d="M79 23H101V57H79"/>
+    <path d="M79 40H98" stroke-width="5.8"/>
+    <path d="M113 23V57H134"/>
+  </g>
+  <ellipse cx="239" cy="40" rx="15" ry="17.2" fill="none" stroke="#000000" stroke-width="6.4"/>
+</svg>
