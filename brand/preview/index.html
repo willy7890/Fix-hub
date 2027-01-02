@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PataFundi — Brand Identity Preview</title>
+<style>
+  :root { --navy:#080B2B; --blue:#155EEF; --electric:#087CFF; --cyan:#00C8F0; --violet:#5825F5; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:40px; background:#eef2f8; color:#080B2B; font-family:Inter,'Segoe UI',sans-serif; }
+  h1 { font-size:28px; margin:0 0 6px; letter-spacing:-.02em; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.14em; color:#5a6580; margin:44px 0 16px; }
+  p.sub { margin:0; color:#5a6580; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
+  .panel { border-radius:16px; padding:32px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:18px; min-height:170px; }
+  .panel.light { background:#ffffff; border:1px solid #dde3ee; }
+  .panel.navy { background:var(--navy); color:#fff; }
+  .panel.black { background:#000000; color:#fff; }
+  .panel .cap { font-size:11px; letter-spacing:.1em; text-transform:uppercase; opacity:.62; }
+  .logo { width:min(100%, 310px); height:auto; }
+  .sizes { display:flex; align-items:flex-end; gap:34px; flex-wrap:wrap; }
+  .size-item { display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .size-item span { font-size:11px; opacity:.62; font-variant-numeric:tabular-nums; }
+  .swatches { display:flex; flex-wrap:wrap; gap:12px; }
+  .swatch { background:#fff; border:1px solid #dde3ee; border-radius:12px; overflow:hidden; width:150px; }
+  .swatch .chip { height:64px; }
+  .swatch .meta { padding:10px 12px; font-size:12px; }
+  .swatch .meta strong { display:block; font-size:13px; }
+  .swatch .meta code { color:#5a6580; }
+</style>
+</head>
+<body>
+<h1>PataFundi — Brand Identity</h1>
+<p class="sub">Precision P monogram · Plus Jakarta Sans Bold outlined wordmark · Vector assets in <code>../logo/</code></p>
+
+<h2>Primary Lockups</h2>
+<div class="grid">
+  <div class="panel light"><img class="logo" src="../logo/patafundi-logo.svg" alt="Primary full-colour logo"><span class="cap">Primary · full colour on white</span></div>
+  <div class="panel light"><img class="logo" src="../logo/patafundi-logo-light.svg" alt="Light-background logo"><span class="cap">Light surface · single-colour navy</span></div>
+  <div class="panel navy"><img class="logo" src="../logo/patafundi-logo-dark.svg" alt="Dark-background logo"><span class="cap">Dark surface · white + cyan</span></div>
+  <div class="panel light"><img class="logo" src="../logo/patafundi-monochrome.svg" alt="Monochrome logo"><span class="cap">Monochrome · solid black</span></div>
+</div>
+
+<h2>Standalone Symbol &amp; App Icon</h2>
+<div class="grid">
+  <div class="panel light"><img src="../logo/patafundi-icon.svg" width="128" height="128" alt="Standalone symbol"><span class="cap">Symbol · light</span></div>
+  <div class="panel navy"><img src="../logo/patafundi-icon-dark.svg" width="128" height="128" alt="Standalone symbol dark"><span class="cap">Symbol · dark</span></div>
+  <div class="panel navy"><img src="../logo/patafundi-app-icon.png" width="160" height="160" alt="App icon"><span class="cap">App icon · 1024 px PNG</span></div>
+  <div class="panel black"><img src="../logo/favicon.svg" width="64" height="64" alt="Favicon"><span class="cap">Favicon · 16–64 px</span></div>
+</div>
+
+<h2>Size Checks — Symbol</h2>
+<div class="grid">
+  <div class="panel light">
+    <div class="sizes">
+      <div class="size-item"><img src="../logo/patafundi-icon.svg" width="24" height="24" alt="24px"><span>24 px</span></div>
+      <div class="size-item"><img src="../logo/patafundi-icon.svg" width="48" height="48" alt="48px"><span>48 px</span></div>
+      <div class="size-item"><img src="../logo/patafundi-icon.svg" width="128" height="128" alt="128px"><span>128 px</span></div>
+      <div class="size-item"><img src="../logo/patafundi-icon.svg" width="192" height="192" alt="192px"><span>192 px</span></div>
+    </div><span class="cap">On white</span>
+  </div>
+  <div class="panel navy">
+    <div class="sizes">
+      <div class="size-item"><img src="../logo/patafundi-icon-dark.svg" width="24" height="24" alt="24px"><span>24 px</span></div>
+      <div class="size-item"><img src="../logo/patafundi-icon-dark.svg" width="48" height="48" alt="48px"><span>48 px</span></div>
+      <div class="size-item"><img src="../logo/patafundi-icon-dark.svg" width="128" height="128" alt="128px"><span>128 px</span></div>
+      <div class="size-item"><img src="../logo/patafundi-icon-dark.svg" width="192" height="192" alt="192px"><span>192 px</span></div>
+    </div><span class="cap">On deep navy</span>
+  </div>
+</div>
+
+<h2>Size Checks — Horizontal Lockup</h2>
+<div class="grid">
+  <div class="panel light">
+    <div class="sizes">
+      <div class="size-item"><img src="../logo/patafundi-logo.svg" width="120" alt="120px"><span>120 px</span></div>
+      <div class="size-item"><img src="../logo/patafundi-logo.svg" width="240" alt="240px"><span>240 px</span></div>
+      <div class="size-item"><img src="../logo/patafundi-logo.svg" width="372" alt="372px"><span>372 px</span></div>
+    </div><span class="cap">On white</span>
+  </div>
+  <div class="panel navy">
+    <div class="sizes">
+      <div class="size-item"><img src="../logo/patafundi-logo-dark.svg" width="120" alt="120px"><span>120 px</span></div>
+      <div class="size-item"><img src="../logo/patafundi-logo-dark.svg" width="240" alt="240px"><span>240 px</span></div>
+      <div class="size-item"><img src="../logo/patafundi-logo-dark.svg" width="372" alt="372px"><span>372 px</span></div>
+    </div><span class="cap">On deep navy</span>
+  </div>
+</div>
+
+<h2>Palette</h2>
+<div class="swatches">
+  <div class="swatch"><div class="chip" style="background:#080B2B"></div><div class="meta"><strong>Deep Navy</strong><code>#080B2B</code></div></div>
+  <div class="swatch"><div class="chip" style="background:#155EEF"></div><div class="meta"><strong>Royal Blue</strong><code>#155EEF</code></div></div>
+  <div class="swatch"><div class="chip" style="background:#087CFF"></div><div class="meta"><strong>Electric Blue</strong><code>#087CFF</code></div></div>
+  <div class="swatch"><div class="chip" style="background:#00C8F0"></div><div class="meta"><strong>Cyan</strong><code>#00C8F0</code></div></div>
+  <div class="swatch"><div class="chip" style="background:#5825F5"></div><div class="meta"><strong>Violet</strong><code>#5825F5</code></div></div>
+  <div class="swatch"><div class="chip" style="background:#FFFFFF;border-bottom:1px solid #dde3ee"></div><div class="meta"><strong>White</strong><code>#FFFFFF</code></div></div>
+</div>
+</body>
+</html>

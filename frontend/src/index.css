@@ -1,0 +1,49 @@
+@import './styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer utilities {
+  .gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+
+  .text-success { color: var(--semantic-success-text); }
+  .text-warning { color: var(--semantic-warning-text); }
+  .text-danger { color: var(--semantic-danger-text); }
+  .text-info { color: var(--semantic-info-text); }
+  .bg-success-soft { background-color: var(--semantic-success-bg); }
+  .bg-warning-soft { background-color: var(--semantic-warning-bg); }
+  .bg-danger-soft { background-color: var(--semantic-danger-bg); }
+  .bg-info-soft { background-color: var(--semantic-info-bg); }
+  .border-success-soft { border-color: var(--semantic-success-text); }
+  .border-warning-soft { border-color: var(--semantic-warning-text); }
+  .border-danger-soft { border-color: var(--semantic-danger-text); }
+  .border-info-soft { border-color: var(--semantic-info-text); }
+
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+}
